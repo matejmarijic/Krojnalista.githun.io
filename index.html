@@ -1,4 +1,4 @@
-<!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Timber Control | V7.2</title><style>
+<!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Timber Control | V7.5 – Visual Edition</title><style>
 :root {
   --ink:#172a27;
   --muted:#60736e;
@@ -1974,7 +1974,7 @@ footer {
 
 /* V6.8 — istaknuti interni brojevi */
 @media screen {
-  #paperTable th:first-child { font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: 0; text-transform: none; }
+  #paperTable thead tr:first-child th:first-child { font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: 0; text-transform: none; }
   #paperTable tbody td:first-child, #paperTable tbody td:first-child input { font-size: 18px; font-weight: 800; line-height: 1.3; font-variant-numeric: tabular-nums; }
   #paperTable tbody td:first-child input { width: 88px; min-height: 35px; text-align: center; padding: 4px 5px; }
   #paperTable tbody td:first-child { text-align: center; }
@@ -2118,20 +2118,121 @@ footer {
   #paperTable thead th { position:static; }
   #paperTable thead .group-head, #paperTable thead .sub-head th { font-size:10px; }
 }
-</style></head><body><header><div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="5"/><path d="M16 3v4m13 9h-4M7 16H3m13 9v4"/></svg></div><div><h1>TIMBER CONTROL</h1><p>Upravljanje krojenjem trupaca</p></div></div><div class="version-tag">LOKALNI RAD • v7.2</div></header><main>
+
+/* V7.4 Visual Edition — home-only visual layer. Existing working views and print preserved. */
+@media screen {
+ #home {font-variant-numeric:tabular-nums;}
+ #home .dash-hero {background:linear-gradient(112deg,#0b3a2d,#11523f 70%,#167a5a); padding:22px 30px; border-radius:17px; min-height:112px;}
+ #home .dash-hero h2 {font-size:clamp(26px,2.4vw,36px);margin:5px 0;}
+ #home .dash-hero p {margin:5px 0 0;}
+ #home .dash-rings {right:10%;top:-175px;width:550px;height:550px;opacity:.10;}
+ #home .visual-date {display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none;}
+ #home .dash-date {border:0;background:transparent; padding:0;align-self:auto;color:#e3f0e9;font-weight:650;font-size:13px;white-space:normal;}
+ #home #themeHome {display:inline-flex;align-items:center;gap:8px;background:#ffffff13;color:#fff;border:1px solid #ffffff38;padding:5px 10px;min-height:31px;border-radius:20px;font-size:11.5px;}
+ #home #themeHome::before {content:'☾';font-size:17px;line-height:1;}
+ .dark62 #home #themeHome::before {content:'☀';}
+ #home #themeHome:hover {background:#ffffff25;}
+ #home .dash-kpis {gap:12px;margin:14px 0;}
+ #home .dash-kpi {padding:13px 15px;border-radius:13px;position:relative;}
+ #home .dash-kpi .kpi-top {min-height:30px;font-size:12px;}
+ #home .dash-kpi svg {width:32px;height:32px;padding:6px;border-radius:9px;background:var(--net);}
+ #home .dash-kpi strong {font-size:clamp(23px,2.2vw,34px);margin-top:5px;}
+ #home .dash-kpi small {margin-top:3px;}
+ #home .dash-kpi:last-child svg {background:var(--panel);}
+ #home .dash-layout {grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:stretch;}
+ #home .dash-left,#home .dash-right {display:contents;}
+ #home .home-grid {grid-column:1/-1;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+ #home .home-tile,#home .dark62 .home-tile {min-height:154px;padding:19px 22px;gap:6px;isolation:isolate;}
+ #home .home-tile .tile-kicker {color:#b4d7c8;letter-spacing:1.2px;font-size:10px;font-weight:700;}
+ #home .home-tile strong {font-size:24px;letter-spacing:-.03em;max-width:70%;}
+ #home .home-tile > span:not(.tile-kicker) {max-width:72%;font-size:12px;}
+ #home .home-tile .tile-foot {border:0;padding-top:7px;}
+ #home .home-tile svg.visual-illustration {position:absolute;right:19px;top:50%;transform:translateY(-50%);width:clamp(95px,14vw,176px);height:auto;max-height:142px;stroke:#b7ddca;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.83;background:none;border:0;padding:0;pointer-events:none;z-index:-1;}
+ #home .dash-card {padding:16px 18px;border-radius:15px;}
+ #home .dash-card-title {margin-bottom:13px;}
+ #home .dash-card h3 {font-size:15px;}
+ #home .visual-resume {grid-column:1/3;grid-row:2;}
+ #home .visual-yield {grid-column:3/5;grid-row:2;}
+ #home .visual-recent {grid-column:5/7;grid-row:2/4;}
+ #home .visual-chart {grid-column:1/3;grid-row:3;}
+ #home .visual-tools {grid-column:3/5;grid-row:3;}
+ #home .dash-resume {gap:9px;}
+ #home .dash-resume h4 {font-size:20px;}
+ #home .dash-resume button {width:100%;margin-top:4px;}
+ #home .dash-progress {height:7px;}
+ #home .dash-list-item {gap:6px 9px;padding:11px 0;}
+ #home .dash-list-item button {font-size:11px;padding:6px 8px;}
+ #home .dash-list-item strong {font-size:13px;}
+ #home .dash-status {font-size:10.5px;}
+ #home .visual-yield-pair {display:flex;gap:15px;align-items:center;}
+ #home .visual-yield-ring {width:112px;height:112px;flex:none;border-radius:50%;background:conic-gradient(var(--accent) var(--yield-pct),var(--line) 0);display:grid;place-items:center;}
+ #home .visual-yield-inner {width:90px;height:90px;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+ #home .visual-yield-inner .dash-yield-big {font-size:20px;line-height:1.15;letter-spacing:-.045em;}
+ #home .visual-yield-inner .dash-subtle {font-size:9px;}
+ #home .visual-yield-details {display:grid;gap:8px;flex:1;min-width:0;}
+ #home .dash-yield-row {gap:6px;line-height:1.3;}
+ #home .dash-yield-row strong {white-space:nowrap;}
+ #home .dash-yield-row:nth-child(3) strong {color:var(--net-ink);}
+ #home .dash-chart {min-height:120px;gap:12px;flex-direction:row;align-items:center;}
+ #home .dash-donut {width:112px;height:112px;}
+ #home .dash-donut-inner {width:84px;height:84px;}
+ #home .dash-donut-inner strong {font-size:17px;}
+ #home .dash-legend {gap:6px;font-size:11px;}
+ #home .dash-legend-row {gap:6px;}
+ #home .dash-legend-row strong {font-size:10px;}
+ #home .dash-utility {margin-top:0;gap:8px;}
+ #home .dash-utility > button {flex:1 1 100%;text-align:left;white-space:normal;min-height:35px;}
+ #home .dash-settings {margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
+ #home .dash-footer {margin-top:12px;}
+ @media(min-width:1450px) {#home .dash-card {padding:19px 20px;}#home .visual-yield-ring{width:128px;height:128px;}#home .visual-yield-inner{width:103px;height:103px;}#home .dash-donut{width:125px;height:125px;}#home .dash-donut-inner{width:94px;height:94px;}}
+ @media(max-width:1180px) {#home .dash-layout{grid-template-columns:repeat(2,minmax(0,1fr));}#home .visual-resume,#home .visual-yield,#home .visual-recent,#home .visual-chart,#home .visual-tools{grid-column:auto;grid-row:auto;}#home .home-grid{grid-row:auto;}#home .visual-recent{grid-row:3/5;}#home .visual-chart{grid-column:2;}#home .visual-tools{grid-column:2;}}
+ @media(max-width:760px) {#home .dash-layout{grid-template-columns:1fr;}#home .visual-resume,#home .visual-yield,#home .visual-recent,#home .visual-chart,#home .visual-tools{grid-column:auto;grid-row:auto;}#home .dash-hero{padding:18px 20px;}#home .visual-date{align-items:flex-start;}#home .home-grid{grid-template-columns:repeat(2,minmax(0,1fr));}#home .home-tile{min-height:148px;padding:15px;}#home .home-tile strong{font-size:19px;max-width:100%;}#home .home-tile > span:not(.tile-kicker){max-width:100%;}#home .home-tile svg.visual-illustration{opacity:.13;right:6px;}#home .dash-kpi:last-child{grid-column:1/-1;}#home .dash-card{padding:15px;}#home .dash-kpi strong{font-size:25px;}}
+ @media(max-width:460px) {#home .home-grid{grid-template-columns:1fr;}#home .home-tile strong{max-width:73%;font-size:22px;}#home .home-tile > span:not(.tile-kicker){max-width:72%;}#home .home-tile svg.visual-illustration{opacity:.65;width:100px;}#home .dash-legend-row{grid-template-columns:10px minmax(0,1fr); }#home .dash-legend-row strong{grid-column:2;white-space:normal;}#home .visual-yield-pair{gap:10px;}#home .visual-yield-ring{width:96px;height:96px;}#home .visual-yield-inner{width:76px;height:76px;}#home .visual-yield-inner .dash-yield-big{font-size:17px;}#home .dash-kpi{padding:10px;}#home .dash-kpi .kpi-top{font-size:11px;}}
+ @media(prefers-reduced-motion:no-preference){#home .dash-card,#home .dash-kpi,#home .home-tile{animation:visual74-in .22s ease-out both;}@keyframes visual74-in{from{opacity:0;transform:translateY(3px);}to{opacity:1;transform:translateY(0);}}}
+}
+
+/* V7.5 — subdued light workspace, scoped to the saw view. */
+@media screen {
+ html:not(.dark62) body:has(#sawChoice:not(.hide)) {
+   --bg:#d6e0da; --panel:#e7ede8; --soft:#dfe8e2; --hover:#d1e0d6;
+   --line:#b8c9bf; --ink:#142d25; --muted:#425d51;
+   --net:#c9e2d3; --net-ink:#174b36; --ring:#6b9b84; --bar:#cbd9d0;
+   background:var(--bg);
+ }
+ html:not(.dark62) body:has(#sawChoice:not(.hide)) #navigation {background:#e2eae4;}
+ html:not(.dark62) #paper input, html:not(.dark62) #paper select, html:not(.dark62) #sawChoice select {
+   background:#eff3ef; border-color:#a9bdb0; color:var(--ink);
+ }
+ html:not(.dark62) #paper input[readonly] {background:#d1e0d6;}
+ html:not(.dark62) #paperTable tr:nth-child(even) {background:#e9eee9;}
+ html:not(.dark62) #paperTable tr:nth-child(odd) {background:#dce7df;}
+ html:not(.dark62) #paperTable tbody tr:hover {background:#cfdfd4;}
+ html:not(.dark62) #paperTable thead th,
+ html:not(.dark62) #paperTable thead tr:first-child th:first-child {
+   background:#254b3e; color:#f0f5f1; border-color:#648778; box-shadow:none;
+ }
+ html:not(.dark62) #paperTable thead .sub-head th {background:#345e4e;color:#f0f5f1;}
+ html:not(.dark62) #paperTable thead .net-head {background:#17634f;color:#fff;}
+ html:not(.dark62) #paperTable td:nth-child(13) {background:#c9e2d3;color:#174b36;}
+ html:not(.dark62) #paperTable tr.groupStart td {border-top-color:#879e91;}
+ html:not(.dark62) #paperTable input.admin-cell {border-color:#6b9b84;}
+ html:not(.dark62) #paperTable input.manual-net {border-color:#b4843e;}
+ html:not(.dark62) #paperTable tr.source-bon-row td {background:#fff3dd;color:#855516;}
+}
+</style></head><body><header><div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="5"/><path d="M16 3v4m13 9h-4M7 16H3m13 9v4"/></svg></div><div><h1>TIMBER CONTROL</h1><p>Upravljanje krojenjem trupaca</p></div></div><div class="version-tag">VISUAL EDITION • V7.5</div></header><main>
 <div id="navigation" class="navline no-print hide"><button id="goHome">← Početna stranica</button><button id="goLibrary">Excel krojne liste</button><button id="goSaw">Krojna lista pile</button><div class="grow"></div><span id="activeSourceLabel" class="small"></span><button id="globalSearchNav">Pretraži sve liste</button><button id="themeNav">Tamni prikaz</button></div><p id="storageWarning" class="notice warn no-print hide" role="alert"></p>
 <section id="home">
-<div class="dash-hero"><svg class="dash-rings" viewBox="0 0 460 460" fill="none" stroke="#d5eee0" stroke-width="2" aria-hidden="true"><ellipse cx="230" cy="230" rx="35" ry="28.7" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="59" ry="48.4" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="83" ry="68.1" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="107" ry="87.7" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="131" ry="107.4" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="155" ry="127.1" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="179" ry="146.8" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="203" ry="166.5" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="227" ry="186.1" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="251" ry="205.8" transform="rotate(-22 230 230)"/><path d="M230 230L440 85M230 230L130 430"/></svg><div><p class="eyebrow">TIMBER CONTROL / RADNI PROSTOR</p><h2>Pregled proizvodnje</h2><p>Upravljaj izvornim listama, prati obradu trupaca i nastavi krojenje na jednom mjestu.</p></div><div class="dash-date" id="dashDate7"></div></div>
+<div class="dash-hero"><svg class="dash-rings" viewBox="0 0 460 460" fill="none" stroke="#d5eee0" stroke-width="2" aria-hidden="true"><ellipse cx="230" cy="230" rx="35" ry="28.7" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="59" ry="48.4" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="83" ry="68.1" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="107" ry="87.7" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="131" ry="107.4" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="155" ry="127.1" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="179" ry="146.8" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="203" ry="166.5" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="227" ry="186.1" transform="rotate(-22 230 230)"/><ellipse cx="230" cy="230" rx="251" ry="205.8" transform="rotate(-22 230 230)"/><path d="M230 230L440 85M230 230L130 430"/></svg><div><p class="eyebrow">RADNI PROSTOR / POČETNA</p><h2>Pregled proizvodnje</h2><p>Upravljanje sirovinom i krojnim listama na jednom mjestu.</p></div><div class="visual-date"><div class="dash-date" id="dashDate7"></div><button id="themeHome" type="button">Tamni prikaz</button></div></div>
 <div class="dash-kpis" id="dashKpis7"></div>
 <div class="dash-layout"><div class="dash-left"><div class="home-grid">
-<button class="home-tile" id="homeLibrary"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3"/><path d="M5 10h22M5 16h22M5 22h22M13 10v19M20 10v19"/></svg><strong>Krojne liste – Excel tablice</strong><span>Dodavanje, pregled i uređivanje spremljenih izvornih lista.</span><span class="tile-foot" id="homeCount">0 spremljenih lista →</span></button>
-<button class="home-tile" id="homeSaw"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="2"/><path d="M16 3v4m0 18v4M3 16h4m18 0h4M7 7l3 3m12 12 3 3M7 25l3-3M22 10l3-3"/></svg><strong>Krojna lista pile</strong><span>Odaberi Excel listu i obrađuj trupce prema šumarskom broju.</span><span class="tile-foot">Otvori krojnu listu →</span></button></div>
-<div class="dash-card"><div class="dash-card-title"><h3>Nastavi posljednji rad</h3></div><div id="dashResume7" class="dash-resume"></div></div>
-<div class="dash-card"><div class="dash-card-title"><h3>Posljednje krojne liste</h3><button id="dashAll7">Sve liste →</button></div><div class="dash-filters" id="dashFilters7"><button data-filter="all" aria-pressed="true">Sve</button><button data-filter="working" aria-pressed="false">U obradi</button><button data-filter="finished" aria-pressed="false">Završene</button><button data-filter="new" aria-pressed="false">Nije započeto</button></div><div id="dashRecent7" class="dash-list" style="margin-top:15px"></div></div></div>
-<div class="dash-right"><div class="dash-card"><div class="dash-card-title"><h3>Iskorištenje sirovine</h3></div><div id="dashYield7" class="dash-yield"></div></div>
-<div class="dash-card"><div class="dash-card-title"><h3>Raspodjela neto kubikaže</h3><div class="dash-filters" id="dashChartTabs7"><button data-field="prism" aria-pressed="true">Prizma</button><button data-field="grade" aria-pressed="false">Klasa</button></div></div><div id="dashChart7" class="dash-chart"></div></div>
-<div class="dash-card"><div class="dash-card-title"><h3>Brze radnje</h3></div><div class="dash-utility"><button class="primary" id="dashImport7">+ Nova Excel lista</button><button id="globalSearchHome">Pretraži sve liste</button><button id="themeHome">Tamni prikaz</button></div><details class="dash-settings"><summary>Postavke i sigurnosne kopije</summary><div class="tools62 no-print"><button id="archiveBackup">Preuzmi kopiju svih lista</button><button id="archiveRestore">Učitaj sigurnosnu kopiju</button><button id="autoBackupHome">Lokalne sigurnosne kopije</button><input id="archiveFile" type="file" accept=".json" class="hide"></div><p id="dashBackup7" class="dash-subtle" style="margin-top:9px"></p></details></div></div></div>
-<div class="dash-footer"><p id="homeStatus" class="small"></p><span>Timber Control · V7.2 · Lokalni rad</span></div></section>
+<button class="home-tile" id="homeLibrary"><span class="tile-kicker">01 / UPRAVLJANJE SIROVINOM</span><strong>Excel liste</strong><span>Uvoz, pregled i upravljanje izvornim podacima.</span><span class="tile-foot" id="homeCount">0 spremljenih lista →</span><svg class="visual-illustration" viewBox="0 0 170 130" aria-hidden="true"><g fill="none"><rect x="44" y="17" width="83" height="104" rx="8" opacity=".55"/><rect x="32" y="8" width="83" height="104" rx="8" fill="#153d32"/><rect x="45" y="33" width="57" height="64" rx="2"/><path d="M45 46H102M45 59H102M45 72H102M45 85H102M64 33V97M83 33V97"/><path d="M45 22H85M53 109H96" opacity=".55"/><path d="M119 65H151M135 49V81" opacity=".4"/></g><rect x="23" y="14" width="46" height="16" rx="4" stroke="none" fill="#43886b"/><text x="46" y="25.4" fill="#fff" stroke="none" text-anchor="middle" font-size="9" font-weight="700">XLSX</text></svg></button>
+<button class="home-tile" id="homeSaw"><span class="tile-kicker">02 / PROIZVODNJA</span><strong>Krojna lista pile</strong><span>Krojenje, bonifikacije i obračun kubikaže.</span><span class="tile-foot">Otvori radni prostor →</span><svg class="visual-illustration" viewBox="0 0 170 130" aria-hidden="true"><g fill="none"><path d="M26 56L103 18 153 43 153 80 74 119 26 94Z" opacity=".55"/><path d="M26 56L74 81 153 43M74 81V119" opacity=".55"/><ellipse cx="47" cy="79" rx="17" ry="25" transform="rotate(-28 47 79)"/><ellipse cx="47" cy="79" rx="11" ry="17" transform="rotate(-28 47 79)"/><ellipse cx="47" cy="79" rx="5" ry="8" transform="rotate(-28 47 79)"/><path d="M39 55L116 17M63 68L140 30M64 99L141 61M39 103L116 65"/><path d="M149.00 39.00 L144.76 42.65 L147.91 47.28 L142.87 49.72 L144.71 55.00 L139.21 56.05 L139.63 61.63 L134.05 61.21 L133.00 66.71 L127.72 64.87 L125.28 69.91 L120.65 66.76 L117.00 71.00 L113.35 66.76 L108.72 69.91 L106.28 64.87 L101.00 66.71 L99.95 61.21 L94.37 61.63 L94.79 56.05 L89.29 55.00 L91.13 49.72 L86.09 47.28 L89.24 42.65 L85.00 39.00 L89.24 35.35 L86.09 30.72 L91.13 28.28 L89.29 23.00 L94.79 21.95 L94.37 16.37 L99.95 16.79 L101.00 11.29 L106.28 13.13 L108.72 8.09 L113.35 11.24 L117.00 7.00 L120.65 11.24 L125.28 8.09 L127.72 13.13 L133.00 11.29 L134.05 16.79 L139.63 16.37 L139.21 21.95 L144.71 23.00 L142.87 28.28 L147.91 30.72 L144.76 35.35 Z" fill="#17634f"/><circle cx="117" cy="39" r="21"/><circle cx="117" cy="39" r="5"/><path d="M117 18V29M138 39H127M117 60V49M96 39H107" opacity=".6"/></g></svg></button></div>
+<div class="dash-card visual-resume"><div class="dash-card-title"><h3>Nastavi posljednji rad</h3></div><div id="dashResume7" class="dash-resume"></div></div>
+<div class="dash-card visual-recent"><div class="dash-card-title"><h3>Posljednje krojne liste</h3><button id="dashAll7">Sve liste →</button></div><div class="dash-filters" id="dashFilters7"><button data-filter="all" aria-pressed="true">Sve</button><button data-filter="working" aria-pressed="false">U obradi</button><button data-filter="finished" aria-pressed="false">Završene</button><button data-filter="new" aria-pressed="false">Nije započeto</button></div><div id="dashRecent7" class="dash-list" style="margin-top:15px"></div></div></div>
+<div class="dash-right"><div class="dash-card visual-yield"><div class="dash-card-title"><h3>Iskorištenje sirovine</h3></div><div id="dashYield7" class="dash-yield"></div></div>
+<div class="dash-card visual-chart"><div class="dash-card-title"><h3>Raspodjela neto kubikaže</h3><div class="dash-filters" id="dashChartTabs7"><button data-field="prism" aria-pressed="true">Prizma</button><button data-field="grade" aria-pressed="false">Klasa</button></div></div><div id="dashChart7" class="dash-chart"></div></div>
+<div class="dash-card visual-tools"><div class="dash-card-title"><h3>Brze radnje</h3></div><div class="dash-utility"><button class="primary" id="dashImport7">+ Nova Excel lista</button><button id="globalSearchHome">Pretraži sve liste</button></div><details class="dash-settings"><summary>Postavke i sigurnosne kopije</summary><div class="tools62 no-print"><button id="archiveBackup">Preuzmi kopiju svih lista</button><button id="archiveRestore">Učitaj sigurnosnu kopiju</button><button id="autoBackupHome">Lokalne sigurnosne kopije</button><input id="archiveFile" type="file" accept=".json" class="hide"></div><p id="dashBackup7" class="dash-subtle" style="margin-top:9px"></p></details></div></div></div>
+<div class="dash-footer"><p id="homeStatus" class="small"></p><span>Timber Control · V7.5 Visual Edition · Lokalni rad</span></div></section>
 <section id="library" class="hide"><div class="archive-head"><h2>Krojne liste – Excel tablice</h2><button id="newSource" class="primary">+ Dodaj krojnu listu</button></div><p id="libraryStatus" class="small"></p><div class="scroll"><table class="library-table"><thead><tr><th>Naziv liste</th><th>Pločica</th><th>Izvor m³</th><th>Obrađeno / status</th><th>Datum dodavanja</th><th>Radnje</th></tr></thead><tbody id="libraryBody"></tbody></table></div></section>
 <section id="sourceView" class="hide"><div class="archive-head"><h2 id="sourceName"></h2><div class="row"><button id="adminSource" type="button">Admin</button><button id="renameSource">Preimenuj</button><button id="exportSource">Izvezi Excel</button><button id="sourceSaw" class="primary">Otvori krojnu listu pile</button></div></div><div class="row" style="margin:14px 0"><label class="grow">Pretraži izvornu listu<input id="sourceFilter" placeholder="Šumarija ili broj pločice"></label><button id="addSourceRow">+ Dodaj trupac</button></div><p id="sourceInfo" class="small"></p><div class="scroll" style="max-height:65vh"><table><thead><tr><th>Šumarija</th><th>Šumarski broj</th><th>Klasa</th><th>Dužina (cm)</th><th>Promjer (cm)</th><th>m³</th><th>Izvorne bon. (cm)</th><th>Radnje</th></tr></thead><tbody id="sourceBody"></tbody></table></div></section>
 <section id="sawChoice" class="hide no-print"><div class="row"><label class="grow">Odaberi izvornu Excel krojnu listu<select id="sawSelect"></select></label><button id="openSaw" class="primary">Učitaj odabranu listu</button></div><p id="sawStatus" class="small"></p></section>
@@ -2377,8 +2478,11 @@ function renderDashboard7(){
   const r=$('dashResume7');r.replaceChildren();let last=dashState7.find(x=>x.e.id===dashLast7)||dashState7.find(x=>x.done>0)||null;
   if(!last){r.append(dashEmpty7('Još nema započetog rada','Odaberi spremljenu Excel listu i postavi početni interni broj.'));let b=button(archive.length?'Odaberi krojnu listu':'Dodaj prvu Excel listu',()=>archive.length?navigate('choose'):$('newSource').click());b.className='primary';r.append(b)}else{let percent=last.p?100*last.done/last.p:0;r.append(E('h4',last.e.data.paperTitle||last.e.name),dashEl7('p','dash-subtle',last.status+' · '+(last.next!==null?'Sljedeći interni broj: '+last.next:'Početni broj nije postavljen')));let line=dashEl7('div','dash-flex');line.append(E('span',`${last.done} / ${last.p} pločica`),E('strong',Math.round(percent)+' %'));r.append(line,dashBar7(percent));let b=button(last.status==='Zaključano'||last.status==='Završeno'?'Otvori krojnu listu →':'Nastavi krojenje →',()=>dashOpen7(last.e.id));b.className='primary';r.append(b)}
   let y=$('dashYield7');y.replaceChildren();let rate=totals.used>0?100*totals.net/totals.used:null;
-  y.append(dashEl7('div','dash-yield-big',rate===null?'—':fmt(rate,1)+' %'),dashEl7('p','dash-subtle','Neto / izvorna kubikaža obrađenih pločica'),dashBar7(rate??0));
-  for(const [label,value] of [['Ukupno izvorno',totals.orig],['Izvor obrađenih',totals.used],['Neto proizvodnja',totals.net],['Razlika obrađenih',Math.abs(totals.used-totals.net)<.005?0:totals.used-totals.net]]){let row=dashEl7('div','dash-yield-row');row.append(E('span',label),E('strong',fmt(value)+' m³'));y.append(row)}
+  let ring=dashEl7('div','visual-yield-ring'),inside=dashEl7('div','visual-yield-inner'),details=dashEl7('div','visual-yield-details'),pair=dashEl7('div','visual-yield-pair');
+  ring.style.setProperty('--yield-pct',Math.max(0,Math.min(100,rate??0))+'%');
+  inside.append(dashEl7('strong','dash-yield-big',rate===null?'—':fmt(rate,1)+' %'),dashEl7('span','dash-subtle','Iskorištenje'));ring.append(inside);
+  for(const [label,value] of [['Ukupno izvorno',totals.orig],['Izvor obrađenih',totals.used],['Neto proizvodnja',totals.net],['Razlika obrađenih',Math.abs(totals.used-totals.net)<.005?0:totals.used-totals.net]]){let row=dashEl7('div','dash-yield-row');row.append(E('span',label),E('strong',fmt(value)+' m³'));details.append(row)}
+  pair.append(ring,details);y.append(pair,dashEl7('p','dash-subtle','Neto / izvorna kubikaža obrađenih pločica'));
   if(rate!==null&&rate>100){let w=dashEl7('p','warn small','Neto je veći od izvornog m³. Provjeri ulazne podatke i obračun.');w.style.margin='0';y.append(w)}
   let backups=getBackups62();$('dashBackup7').textContent=backups.length?'Zadnja lokalna kopija: '+time62(backups[0].at):'Još nema lokalne sigurnosne kopije.';
   renderRecent7();renderChart7();
